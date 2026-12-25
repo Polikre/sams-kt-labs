@@ -41,23 +41,30 @@ class CartViewModel : ViewModel() {
 @Composable
 fun ShoppingCartScreen(cart: CartViewModel = viewModel()) {
     val context = LocalContext.current
-    Column(Modifier.fillMaxSize().padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("Товаров на сумму: ${cart.total} рублей", style = MaterialTheme.typography.titleLarge)
-        Button(onClick = {
-            if (cart.add()) {
-                Toast.makeText(context, "Доставка бесплатная!", Toast.LENGTH_SHORT).show()
-            }
-        }) { Text("Добавить товар") }
-        if (cart.products.isNotEmpty()) {
-            OutlinedButton(onClick = cart::removeLast) { Text("Удалить товар") }
+    LazyColumn(
+        Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+        item {
+            Text("Товаров на сумму: ${cart.total} рублей", style = MaterialTheme.typography.titleLarge)
         }
-        LazyColumn(Modifier.weight(1f)) {
-            items(cart.products, key = { it.id }) { product ->
-                ListItem(
-                    headlineContent = { Text(product.name) },
-                    trailingContent = { Text("${product.price} ₽") }
-                )
+        item {
+            Button(onClick = {
+                if (cart.add()) {
+                    Toast.makeText(context, "Доставка бесплатная!", Toast.LENGTH_SHORT).show()
+                }
+            }) { Text("Добавить товар") }
+        }
+        if (cart.products.isNotEmpty()) {
+            item {
+                OutlinedButton(onClick = cart::removeLast) { Text("Удалить товар") }
             }
+        }
+        items(cart.products, key = { it.id }) { product ->
+            ListItem(
+                headlineContent = { Text(product.name) },
+                trailingContent = { Text("${product.price} ₽") }
+            )
         }
     }
 }

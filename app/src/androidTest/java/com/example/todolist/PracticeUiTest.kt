@@ -9,6 +9,25 @@ class PracticeUiTest {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
 
     @Test
+    fun greetingsAndButton() {
+        compose.onNodeWithText("2.1–5   Текст, кнопка и инициалы").performScrollTo().performClick()
+        compose.onNodeWithText("Привет, Андрей!").assertIsDisplayed()
+        compose.onNodeWithText("Имя не задано").assertIsDisplayed()
+        compose.onNodeWithText("Нажми на меня").performScrollTo().performClick()
+        compose.onNodeWithText("Нажатий: 1").assertIsDisplayed()
+        compose.onNodeWithText("АБ").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
+    fun circlesAndContactLayouts() {
+        compose.onNodeWithText("2.6–7   Круги и контакты").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Оранжевый круг").assertIsDisplayed()
+        compose.onNodeWithContentDescription("Фиолетовый овал").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Мобильный телефон: ---").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithContentDescription("Избранное").performScrollTo().assertIsDisplayed()
+    }
+
+    @Test
     fun counterSurvivesRecreation() {
         compose.onNodeWithText("3.3–4   Жизненный цикл и счётчик").performScrollTo().performClick()
         compose.onNodeWithText("Увеличить").performClick()

@@ -30,6 +30,8 @@ class TodoUiTest {
         compose.onNodeWithTag("check-1").assertIsOff().performClick().assertIsOn()
         compose.onNodeWithText("Купить молоко").performClick()
         compose.onNodeWithText("Выполнено").assertIsDisplayed()
+        compose.activityRule.scenario.recreate()
+        compose.onNodeWithText("Выполнено").assertIsDisplayed()
         compose.onNodeWithText("Назад").performClick()
         compose.onNodeWithTag("check-1").assertIsOn()
     }

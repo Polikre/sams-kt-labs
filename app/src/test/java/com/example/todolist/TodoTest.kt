@@ -10,7 +10,7 @@ import org.junit.Test
 import java.io.File
 
 class TodoTest {
-    private val source = TodoJsonDataSource { File("src/main/assets/todos.json").readText() }
+    private val source = TodoJsonDataSource { File("src/main/assets", it).inputStream() }
     private val repository = TodoRepositoryImpl(source)
     private val getTodos = GetTodosUseCase(repository)
     private val toggleTodo = ToggleTodoUseCase(repository)
@@ -34,6 +34,21 @@ class TodoTest {
         assertEquals(before.drop(1), after.drop(1))
         toggleTodo(1)
         assertEquals(before, getTodos())
+    }
+
+    @Test
+    fun emptyArrayIsValid() {
+        val data = TodoJsonDataSource { "[]".byteInputStream() }
+        assertTrue(data.getTodos().isEmpty())
+    }
+
+    @Test
+    fun rejectsBrokenOrAmbiguousTasks() {
+        val task = """{"id":1,"title":"Чтение","description":"Две главы","isCompleted":true}"""
+        for (json in listOf("", "[", "[null]", "[{}]", "[$task,$task]")) {
+            val data = TodoJsonDataSource { json.byteInputStream() }
+            assertThrows(IllegalArgumentException::class.java) { data.getTodos() }
+        }
     }
 
     @Test

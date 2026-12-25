@@ -20,14 +20,14 @@ import com.example.todolist.presentation.ui.screen.TodoListScreen
 import com.example.todolist.presentation.viewmodel.TodoViewModel
 
 private val sections = mapOf(
-    "basics" to "2.1–5   Текст, кнопка и инициалы",
-    "layouts" to "2.6–7   Круги и контакты",
-    "water" to "2.8–9   Трекер воды",
-    "cart" to "2.10   Корзина",
     "lessons" to "3.1–2, 6   Карточки и тема",
     "counter" to "3.3–4   Жизненный цикл и счётчик",
     "Details" to "3.5   Открыть Details",
-    "todos" to "3.7–8   Список задач"
+    "todos" to "3.7–8   Список задач",
+    "basics" to "2.1–5   Текст, кнопка и инициалы",
+    "layouts" to "2.6–7   Круги и контакты",
+    "water" to "2.8–9   Трекер воды",
+    "cart" to "2.10   Корзина"
 )
 
 @Composable
@@ -35,12 +35,13 @@ fun PracticeNav(width: WindowWidthSizeClass, todoModel: TodoViewModel, modifier:
     val navController = rememberNavController()
     val entry by navController.currentBackStackEntryAsState()
     val route = entry?.destination?.route
+    val title = sections[route]
 
     Column(modifier.fillMaxSize()) {
-        if (route != null && route != "Home" && route != "todo/{id}") {
+        if (title != null) {
             Row(Modifier.padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 TextButton(onClick = { navController.popBackStack() }) { Text("Назад") }
-                Text(sections[route].orEmpty(), style = MaterialTheme.typography.titleMedium)
+                Text(title, style = MaterialTheme.typography.titleMedium)
             }
             HorizontalDivider()
         }
@@ -83,7 +84,8 @@ private fun Home(onOpen: (String) -> Unit) {
                     style = MaterialTheme.typography.titleMedium)
             }
             FilledTonalButton(
-                onClick = { onOpen(route) }, modifier = Modifier.fillMaxWidth(),
+                onClick = { onOpen(route) },
+                modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),
                 shape = MaterialTheme.shapes.medium
             ) {
                 Text(title, modifier = Modifier.fillMaxWidth())

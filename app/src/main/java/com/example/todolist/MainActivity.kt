@@ -33,18 +33,17 @@ class MainActivity : ComponentActivity() {
                 Surface(Modifier.fillMaxSize()) {
                     val width = calculateWindowSizeClass(this).widthSizeClass
                     // Одна модель на Activity. И список, и детали видят одни данные.
-                    val todoModel = viewModel<TodoViewModel> {
-                        val files = application.assets
-                        val source = TodoJsonDataSource {
-                            files.open("todos.json").bufferedReader().use { it.readText() }
-                        }
-                        val repository = TodoRepositoryImpl(source)
-                        TodoViewModel(GetTodosUseCase(repository), ToggleTodoUseCase(repository))
-                    }
+                    val todoModel = viewModel<TodoViewModel> { createTodoModel() }
                     PracticeNav(width, todoModel, Modifier.safeDrawingPadding())
                 }
             }
         }
+    }
+
+    private fun createTodoModel(): TodoViewModel {
+        val source = TodoJsonDataSource(application.assets::open)
+        val repository = TodoRepositoryImpl(source)
+        return TodoViewModel(GetTodosUseCase(repository), ToggleTodoUseCase(repository))
     }
 
     override fun onStart() {

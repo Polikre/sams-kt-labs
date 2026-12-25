@@ -10,7 +10,8 @@ class TodoRepositoryImpl(private val source: TodoJsonDataSource) : TodoRepositor
     private var cache: List<TodoItem>? = null
 
     override suspend fun getTodos(): List<TodoItem> {
-        cache?.let { return it }
+        val saved = cache
+        if (saved != null) return saved
         val items = withContext(Dispatchers.IO) {
             source.getTodos().map { it.toDomain() }
         }

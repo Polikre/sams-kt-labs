@@ -36,7 +36,7 @@ private val lessons = listOf(
 
 @Composable
 private fun LessonCard(lesson: Lesson, onClick: () -> Unit) {
-    Card(onClick = onClick, modifier = Modifier.fillMaxWidth()) {
+    Card(onClick = onClick, modifier = Modifier.fillMaxWidth(), shape = MaterialTheme.shapes.medium) {
         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Image(painterResource(lesson.image), null, Modifier.size(36.dp))
             Spacer(Modifier.width(16.dp))
@@ -51,7 +51,6 @@ private fun LessonCard(lesson: Lesson, onClick: () -> Unit) {
 @Composable
 fun LessonsScreen(width: WindowWidthSizeClass) {
     var selected by rememberSaveable { mutableStateOf(lessons.first().title) }
-    val current = lessons.first { it.title == selected }
     val twoColumns = when (width) {
         WindowWidthSizeClass.Compact -> false
         WindowWidthSizeClass.Medium, WindowWidthSizeClass.Expanded -> true
@@ -63,6 +62,13 @@ fun LessonsScreen(width: WindowWidthSizeClass) {
             Modifier.weight(1f), contentPadding = PaddingValues(vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
+            item {
+                Text(
+                    if (twoColumns) "Две колонки" else "Одна колонка",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
             items(lessons, key = { it.title }) { lesson ->
                 LessonCard(lesson) { selected = lesson.title }
                 if (!twoColumns && selected == lesson.title) {
@@ -72,6 +78,7 @@ fun LessonsScreen(width: WindowWidthSizeClass) {
             }
         }
         if (twoColumns) {
+            val current = lessons.first { it.title == selected }
             Column(
                 Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = 24.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
