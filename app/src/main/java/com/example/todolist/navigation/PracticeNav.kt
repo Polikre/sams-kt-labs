@@ -12,22 +12,17 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.NavType
 import androidx.navigation.compose.*
 import androidx.navigation.navArgument
-import com.example.todolist.module2.*
 import com.example.todolist.module3.CounterScreen
-import com.example.todolist.module3.LessonsScreen
+import com.example.todolist.module3.BookCatalog
 import com.example.todolist.presentation.ui.screen.TodoDetailScreen
 import com.example.todolist.presentation.ui.screen.TodoListScreen
 import com.example.todolist.presentation.viewmodel.TodoViewModel
 
 private val sections = mapOf(
-    "lessons" to "3.1–2, 6   Карточки и тема",
-    "counter" to "3.3–4   Жизненный цикл и счётчик",
-    "Details" to "3.5   Открыть Details",
-    "todos" to "3.7–8   Список задач",
-    "basics" to "2.1–5   Текст, кнопка и инициалы",
-    "layouts" to "2.6–7   Круги и контакты",
-    "water" to "2.8–9   Трекер воды",
-    "cart" to "2.10   Корзина"
+    "books" to "Каталог книг",
+    "counter" to "Счётчик",
+    "Details" to "О коллекции",
+    "todos" to "Список задач"
 )
 
 @Composable
@@ -50,14 +45,10 @@ fun PracticeNav(width: WindowWidthSizeClass, todoModel: TodoViewModel, modifier:
                 Home(onOpen = { routeName -> navController.navigate(routeName) })
             }
             composable("Details") {
-                Text("Это экран Details. Кнопка «Назад» вернёт к списку практических заданий.",
+                Text("В коллекции собраны романы и повести русских писателей XIX века. В каталоге у каждой книги есть краткая аннотация.",
                     modifier = Modifier.padding(24.dp))
             }
-            composable("basics") { BasicsScreen() }
-            composable("layouts") { LayoutsScreen() }
-            composable("water") { WaterTracker() }
-            composable("cart") { ShoppingCartScreen() }
-            composable("lessons") { LessonsScreen(width) }
+            composable("books") { BookCatalog(width) }
             composable("counter") { CounterScreen() }
             composable("todos") {
                 TodoListScreen(todoModel, onOpen = { id -> navController.navigate("todo/$id") })
@@ -76,13 +67,8 @@ private fun Home(onOpen: (String) -> Unit) {
         Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Text("Практика Compose", style = MaterialTheme.typography.headlineMedium)
+        Text("Книжная полка", style = MaterialTheme.typography.headlineMedium)
         for ((route, title) in sections) {
-            if (route == "basics" || route == "lessons") {
-                Text(if (route == "basics") "Модуль 2" else "Модуль 3",
-                    color = MaterialTheme.colorScheme.primary,
-                    style = MaterialTheme.typography.titleMedium)
-            }
             FilledTonalButton(
                 onClick = { onOpen(route) },
                 modifier = Modifier.fillMaxWidth().heightIn(min = 50.dp),

@@ -4,8 +4,6 @@ import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.ui.graphics.Color
 
-// Material Theme Builder, исходный цвет #006B70, стандартный контраст.
-// https://material-foundation.github.io/material-theme-builder/?primary=%23006B70&colorMatch=false
 val LightColors = lightColorScheme(
     primary = Color(0xFF00696E),
     secondary = Color(0xFF4A6364),

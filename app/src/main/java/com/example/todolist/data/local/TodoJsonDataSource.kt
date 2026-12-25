@@ -6,7 +6,6 @@ import com.google.gson.JsonParseException
 import com.google.gson.reflect.TypeToken
 import java.io.InputStream
 
-// В приложении файл открывает AssetManager, в JVM-тесте — File.
 class TodoJsonDataSource(private val openFile: (String) -> InputStream) {
     fun getTodos(): List<TodoItemDto> {
         val json = openFile("todos.json").bufferedReader().use { it.readText() }
@@ -17,7 +16,6 @@ class TodoJsonDataSource(private val openFile: (String) -> InputStream) {
         } catch (e: JsonParseException) {
             throw IllegalArgumentException("Некорректный JSON", e)
         }
-        // Gson может пропустить поля, а LazyColumn требует уникальных ключей.
         require(tasks.all { !it.title.isNullOrBlank() && !it.description.isNullOrBlank() })
         require(tasks.distinctBy { it.id }.size == tasks.size)
         return tasks

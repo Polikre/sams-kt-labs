@@ -29,6 +29,5 @@ fun CounterScreen(model: CounterViewModel = viewModel()) {
     ) {
         Text("Счётчик: ${model.count}", style = MaterialTheme.typography.headlineMedium)
         Button(onClick = model::increment) { Text("Увеличить") }
-        Text("Поверните экран и проверьте число. События Activity видны в Logcat по тегу PracticeLife.")
     }
 }

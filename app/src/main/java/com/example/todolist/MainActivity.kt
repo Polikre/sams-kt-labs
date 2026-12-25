@@ -32,7 +32,6 @@ class MainActivity : ComponentActivity() {
             PracticeTheme {
                 Surface(Modifier.fillMaxSize()) {
                     val width = calculateWindowSizeClass(this).widthSizeClass
-                    // Одна модель на Activity. И список, и детали видят одни данные.
                     val todoModel = viewModel<TodoViewModel> { createTodoModel() }
                     PracticeNav(width, todoModel, Modifier.safeDrawingPadding())
                 }

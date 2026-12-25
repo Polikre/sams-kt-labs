@@ -11,8 +11,7 @@ class TodoUiTest {
 
     @Before
     fun openList() {
-        compose.onNodeWithText("3.7–8   Список задач").performScrollTo().performClick()
-        // Чтение файла асинхронно. Ждём появления данных вместо паузы по таймеру.
+        compose.onNodeWithText("Список задач").performScrollTo().performClick()
         compose.waitUntil(5_000) {
             compose.onAllNodesWithTag("check-1").fetchSemanticsNodes().isNotEmpty()
         }
